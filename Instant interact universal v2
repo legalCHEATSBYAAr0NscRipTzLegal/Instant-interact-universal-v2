@@ -1,0 +1,19 @@
+-- Script secundario por si el juego usa ClickDetectors (Clicks de mouse)
+local Workspace = game:GetService("Workspace")
+
+local function optimizarClicks(objeto)
+    if objeto:IsA("ClickDetector") then
+        -- Aumenta el rango para que puedas agarrar objetos desde lejos
+        objeto.MaxActivationDistance = 50 
+        
+        -- Nota: El cooldown de un ClickDetector normalmente lo maneja el creador
+        -- con un script interno ("debounce"). Pero esto te asegura interactuar al instante.
+    end
+end
+
+-- Rastrear todo el mapa
+for _, desc en ipairs(Workspace:GetDescendants()) do
+    optimizarClicks(desc)
+end
+
+Workspace.DescendantAdded:Connect(optimizarClicks)
